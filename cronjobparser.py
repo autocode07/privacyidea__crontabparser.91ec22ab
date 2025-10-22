@@ -8,7 +8,7 @@ from pyparsing import pythonStyleComment
 
 
 @python_2_unicode_compatible
-class CronJob(object):
+class CronJob():
 
     def __init__(self, command, minute, user="root", hour="*", dom="*",
                  month="*", dow="*"):
