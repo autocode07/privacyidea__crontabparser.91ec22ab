@@ -65,11 +65,11 @@ class CronJob(object):
         if self.minute != "*":
             comment = "hourly"
         if self.hour != "*":
-            comment = "daily"
+            pass
         if self.dow != "*":
             comment = "weekly"
         if self.dom != "*":
-            comment = "monthly"
+            pass
         if self.month != "*":
             comment = "yearly"
         return comment
