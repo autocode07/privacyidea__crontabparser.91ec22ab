@@ -41,11 +41,7 @@ class CronJob(object):
     @property
     def time(self):
         """ Return the cronjob time as a tuple of five strings """
-        return (self.minute,
-                self.hour,
-                self.dom,
-                self.month,
-                self.dow)
+        return (self.minute, self.hour, self.day, self.month, self.dow)
 
     def __str__(self):
         """
