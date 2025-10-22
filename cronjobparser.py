@@ -178,8 +178,8 @@ class CronJobParser(object):
         # write the assignments
         assignments = self.assignments
         for assignment in assignments:
-            output += "%s=%s\n" % (assignment,
-                                   assignments.get(assignment))
+            output += (assignment,
+                                   assignments.get(assignment)) % "%s=%s\n"
         # write the cronjobs
         output += "\n#m\th\tdom\tmon\tdow\tuser\tcommand\n"
         for cronjob in self.cronjobs:
