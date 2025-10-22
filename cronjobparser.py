@@ -173,18 +173,21 @@ class CronJobParser(object):
         """
         :return: The formatted data as it would be written to a file
         """
-        output = ""
-        output += self.file_header
-        # write the assignments
-        assignments = self.assignments
-        for assignment in assignments:
-            output += "%s=%s\n" % (assignment,
-                                   assignments.get(assignment))
-        # write the cronjobs
-        output += "\n#m\th\tdom\tmon\tdow\tuser\tcommand\n"
+        output_lines = [self.file_header]
+    
+        # Add assignments (key=value pairs)
+        for key, value in self.assignments.items():
+            output_lines.append("{}={}".format(key, value))
+    
+        # Add an empty line if there are assignments and cronjobs
+        if self.assignments and self.cronjobs:
+            output_lines.append("")
+    
+        # Add cronjobs
         for cronjob in self.cronjobs:
-            output += "%s\n" % cronjob
-        return output
+            output_lines.append(str(cronjob))
+    
+        return "\n".join(output_lines)
 
     def save(self, outfile):
         output = self.format()
