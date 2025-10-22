@@ -155,19 +155,6 @@ class CronJobParser(object):
     def config(self):
         return {"assignments": self.assignments,
                 "cronjobs": self.cronjobs}
-
-    def get(self):
-        """
-        return the grouped config
-        
-        """
-        config = []
-        # reread the file from dist
-        if self.file:
-            with codecs.open(self.file, "r", "utf-8") as f:
-                self.content = f.read()
-            config = self.cron_file.parseString(self.content)
-        return config
     
     def format(self):
         """
