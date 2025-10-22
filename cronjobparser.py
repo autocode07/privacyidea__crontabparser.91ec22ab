@@ -21,6 +21,7 @@ class CronJob(object):
         self.dow = dow
 
     @classmethod
+    @classmethod
     def from_time(cls, command, user, time):
         """
         Alternative method to instantiate CronJob.
@@ -30,13 +31,21 @@ class CronJob(object):
                      Missing elements are set to "*".
         :return: a ``CronJob`` object
         """
-        if len(time) > 5:
-            raise RuntimeError("Malformed cronjob time: {!r}".format(time))
-        padded_time = tuple(time) + ('*',) * (5 - len(time))
-        if len(padded_time) != 5:  # pragma: no cover
-            raise RuntimeError("Malformed cronjob time: {!r}".format(padded_time))
-        return cls(command, padded_time[0], user, padded_time[1], padded_time[2],
-                   padded_time[3], padded_time[4])
+        # Convert time to list and pad with "*" for missing elements
+        time_list = list(time) if time else []
+        while len(time_list) < 5:
+            time_list.append("*")
+    
+        # Extract time components
+        minute = time_list[0]
+        hour = time_list[1]
+        dom = time_list[2]
+        month = time_list[3]
+        dow = time_list[4]
+    
+        # Create and return CronJob instance
+        return cls(command=command, minute=minute, user=user, hour=hour, 
+                   dom=dom, month=month, dow=dow)
 
     @property
     def time(self):
