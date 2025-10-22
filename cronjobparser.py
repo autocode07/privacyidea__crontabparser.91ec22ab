@@ -131,44 +131,6 @@ class CronJobParser(object):
     
     file_header = """# File parsed and saved by crontabparser.\n\n"""
     
-    def __init__(self, infile="/etc/crontab"):
-        self.file = infile
-        self.content = ""
-        self.assignments = {}
-        self.cronjobs = []
-        self.read()
-
-    def read(self):
-        self.assignments = {}
-        self.cronjobs = []
-        data = self.get()
-        for entry in data:
-            if len(entry) == 2:
-                self.assignments[entry[0]] = entry[1]
-            elif len(entry) == 7:
-                self.cronjobs.append(CronJob(entry[6], entry[0],
-                                             user=entry[5], hour=entry[1],
-                                             dom=entry[2], month=entry[3],
-                                             dow=entry[4]))
-
-    @property
-    def config(self):
-        return {"assignments": self.assignments,
-                "cronjobs": self.cronjobs}
-
-    def get(self):
-        """
-        return the grouped config
-        
-        """
-        config = []
-        # reread the file from dist
-        if self.file:
-            with codecs.open(self.file, "r", "utf-8") as f:
-                self.content = f.read()
-            config = self.cron_file.parseString(self.content)
-        return config
-    
     def format(self):
         """
         :return: The formatted data as it would be written to a file
@@ -186,8 +148,46 @@ class CronJobParser(object):
             output += "%s\n" % cronjob
         return output
 
+    def get(self):
+        """
+        return the grouped config
+        
+        """
+        config = []
+        # reread the file from dist
+        if self.file:
+            with codecs.open(self.file, "r", "utf-8") as f:
+                self.content = f.read()
+            config = self.cron_file.parseString(self.content)
+        return config
+
+    @property
+    def config(self):
+        return {"assignments": self.assignments,
+                "cronjobs": self.cronjobs}
+    
+    def __init__(self, infile="/etc/crontab"):
+        self.file = infile
+        self.content = ""
+        self.assignments = {}
+        self.cronjobs = []
+        self.read()
+
     def save(self, outfile):
         output = self.format()
         with codecs.open(outfile, 'w', 'utf-8') as f:
             for line in output.splitlines():
                 f.write(line + "\n")
+
+    def read(self):
+        self.assignments = {}
+        self.cronjobs = []
+        data = self.get()
+        for entry in data:
+            if len(entry) == 2:
+                self.assignments[entry[0]] = entry[1]
+            elif len(entry) == 7:
+                self.cronjobs.append(CronJob(entry[6], entry[0],
+                                             user=entry[5], hour=entry[1],
+                                             dom=entry[2], month=entry[3],
+                                             dow=entry[4]))
