@@ -10,6 +10,34 @@ from pyparsing import pythonStyleComment
 @python_2_unicode_compatible
 class CronJob(object):
 
+    def get_time_comment(self):
+        """
+        Return a human-readable comment describing the cronjob time, if possible.
+        :return: a string, e.g. "hourly", "monthly", which may be empty
+                 if no description can be inferred.
+        """
+        comment = ""
+        if self.minute != "*":
+            comment = "hourly"
+        if self.hour != "*":
+            comment = "daily"
+        if self.dow != "*":
+            comment = "weekly"
+        if self.dom != "*":
+            comment = "monthly"
+        if self.month != "*":
+            comment = "yearly"
+        return comment
+
+    @property
+    def time(self):
+        """ Return the cronjob time as a tuple of five strings """
+        return (self.minute,
+                self.hour,
+                self.dom,
+                self.month,
+                self.dow)
+
     def __init__(self, command, minute, user="root", hour="*", dom="*",
                  month="*", dow="*"):
         self.command = command
@@ -38,15 +66,6 @@ class CronJob(object):
         return cls(command, padded_time[0], user, padded_time[1], padded_time[2],
                    padded_time[3], padded_time[4])
 
-    @property
-    def time(self):
-        """ Return the cronjob time as a tuple of five strings """
-        return (self.minute,
-                self.hour,
-                self.dom,
-                self.month,
-                self.dow)
-
     def __str__(self):
         """
         This simply returns the CronJob so that it can be added to the crontab
@@ -54,25 +73,6 @@ class CronJob(object):
         cronjob = u"{minute!s}\t{hour!s}\t{dom!s}\t{month!s}\t{dow!s}" \
                   u"\t{user!s}\t{command!s}".format(**self.__dict__)
         return cronjob
-
-    def get_time_comment(self):
-        """
-        Return a human-readable comment describing the cronjob time, if possible.
-        :return: a string, e.g. "hourly", "monthly", which may be empty
-                 if no description can be inferred.
-        """
-        comment = ""
-        if self.minute != "*":
-            comment = "hourly"
-        if self.hour != "*":
-            comment = "daily"
-        if self.dow != "*":
-            comment = "weekly"
-        if self.dom != "*":
-            comment = "monthly"
-        if self.month != "*":
-            comment = "yearly"
-        return comment
 
     def get_time_summary(self):
         """
