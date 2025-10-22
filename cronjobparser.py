@@ -142,14 +142,6 @@ class CronJobParser(object):
         self.assignments = {}
         self.cronjobs = []
         data = self.get()
-        for entry in data:
-            if len(entry) == 2:
-                self.assignments[entry[0]] = entry[1]
-            elif len(entry) == 7:
-                self.cronjobs.append(CronJob(entry[6], entry[0],
-                                             user=entry[5], hour=entry[1],
-                                             dom=entry[2], month=entry[3],
-                                             dow=entry[4]))
 
     @property
     def config(self):
