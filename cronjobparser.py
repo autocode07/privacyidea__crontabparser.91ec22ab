@@ -98,7 +98,7 @@ class CronJob(object):
                                         self.month, self.dow)
 
 
-class CronJobParser(object):
+class CronJobParser():
     
     dtime = Word("0123456789-*/")
     command = CharsNotIn("\n#,")
