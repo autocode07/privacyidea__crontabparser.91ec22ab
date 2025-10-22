@@ -66,12 +66,8 @@ class CronJob(object):
             comment = "hourly"
         if self.hour != "*":
             comment = "daily"
-        if self.dow != "*":
-            comment = "weekly"
         if self.dom != "*":
             comment = "monthly"
-        if self.month != "*":
-            comment = "yearly"
         return comment
 
     def get_time_summary(self):
