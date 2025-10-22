@@ -87,15 +87,17 @@ class CronJob(object):
             full_comment = "{} at ".format(comment)
         else:
             full_comment = ""
+    
         hour = self.hour
         if hour != "*":
             hour = hour.zfill(2)
+    
         minute = self.minute
         if minute != "*":
             minute = minute.zfill(2)
-        return "{}time {}:{}, day of month: {}, month: {}, " \
-               "day of week: {}".format(full_comment, hour, minute, self.dom,
-                                        self.month, self.dow)
+    
+        return "{}time {}:{}, day of month: {}, month: {}, day of week: {}".format(
+            full_comment, hour, minute, self.dom, self.month, self.dow)
 
 
 class CronJobParser(object):
